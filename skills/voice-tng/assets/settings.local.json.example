@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/home/user/.claude/skills/voice-tng/scripts/voice-tng.sh)"
+    ]
+  }
+}
