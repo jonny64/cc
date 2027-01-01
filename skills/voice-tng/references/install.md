@@ -34,6 +34,8 @@ array in [`~/.claude/keybindings.json`](https://code.claude.com/docs/en/keybindi
 ```json
 {
   "context": "Chat",
-  "bindings": { "ctrl+space": "command:voice-tng" }
+  "bindings": { "ctrl+`": "command:voice-tng" }
 }
 ```
+
+Use `` ctrl+` `` for Ctrl+Space in legacy terminals.
