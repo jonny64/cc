@@ -16,7 +16,15 @@ Replace the URL and model ID with the values for your server.
 ```bash
 export VOICE_TNG_BASE_URL='http://127.0.0.1:11434/v1'
 export VOICE_TNG_MODEL='hf.co/maternion/Nemotron-3.5-Transcribe-30B-A4B-IQ-GGUF:IQ4_NL'
+export VOICE_TNG_SILENCE_SECONDS='10.0'
+export VOICE_TNG_SILENCE_PERCENT='0.1'
 ```
+
+Recording starts after 0.1 seconds above the same threshold used to stop recording.
+Recording stops after `VOICE_TNG_SILENCE_SECONDS` consecutive seconds below
+the silence threshold. Set `VOICE_TNG_SILENCE_PERCENT` as a percentage of
+full scale without the percent sign. Lower it if quiet speech gets cut off.
+Raise it if background noise keeps the recording running.
 
 Open a new Bash terminal, or run `source ~/.bash_aliases` in the current
 shell. Start Claude Code or Codex CLI from that shell. For new terminals,
