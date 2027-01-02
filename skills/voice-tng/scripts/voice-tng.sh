@@ -7,7 +7,11 @@ SILENCE_SECONDS="${VOICE_TNG_SILENCE_SECONDS:-10.0}"
 SILENCE_PERCENT="${VOICE_TNG_SILENCE_PERCENT:-0.1}"
 SESSION_ID="${CLAUDE_CODE_SESSION_ID:-${CODEX_SESSION_ID:-unknown}}"
 WAV=$(mktemp --suffix=.wav "${TMPDIR:-/tmp}/voice-tng.${SESSION_ID}.XXXXXXXX")
-trap 'rm -f -- "$WAV"' EXIT
+if [[ -v DEBUG ]]; then
+  printf 'WAV: %s\n' "$WAV" >&2
+else
+  trap 'rm -f -- "$WAV"' EXIT
+fi
 
 play -q -r 44100 -c 4 -n \
   synth 0.125 sine 1278 sine 1174 sine 1385 sine 1069 \
